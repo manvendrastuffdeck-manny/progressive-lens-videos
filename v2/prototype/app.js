@@ -60,6 +60,9 @@
   });
   for (const b of seg.querySelectorAll('button')) b.addEventListener('click', () => { view = b.dataset.view; render(true); });  // re-click replays
   stack.addEventListener('click', () => render(true));
+  // the package row is one horizontal scroller: let a plain mouse wheel scroll it sideways too
+  const rail = $('#rail');
+  rail.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { rail.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
 
   // fit the 1080x810 iPad into the window
   const ipad = $('#ipad'), stage = $('#stage');

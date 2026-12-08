@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="bar"><b>Progressive lens videos</b><span>Pick a package on the left (scroll “Other lenses” for 3X, 7X, 10X), flip Corridor / Lens on the right</span></div>
+<div class="bar"><b>Progressive lens videos</b><span>Pick a package on the left (scroll the row for 3X, 7X, 10X), flip Corridor / Lens on the right</span></div>
 
 <div class="stage" id="stage">
   <div class="ipad" id="ipad">
@@ -17,49 +17,54 @@
     <img class="abs" src="../assets/figma/header.png" alt="" style="left:0;top:0;width:1080px;height:108px">
     <img class="abs" src="../assets/figma/panelhead.png" alt="" style="left:16px;top:124px;width:688px;height:40px">
 
-    <!-- ===== package selection (Figma "Bundle Options" + "Other lenses") ===== -->
-    <section class="reco" aria-label="Top 3 recommendations">
-      <div class="reco__band"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1.5l1.3 3.2 3.2 1.3-3.2 1.3L7 10.5 5.7 7.3 2.5 6l3.2-1.3z" fill="#2261d1"/><path d="M12 9.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" fill="#2261d1"/></svg>Top 3 recommendations</div>
-    </section>
-
-    <button class="card is-on" id="card-1x" data-pkg="1x" style="left:28px" aria-pressed="true">
-      <span class="card__lvl">1X</span><span class="card__view">Normal View</span><span class="card__chip">1.56 Index</span>
-      <span class="card__name">Lenskart Anti-Glare</span>
-      <span class="card__thumb"><img src="../thumbs/1x.jpg?v=v2" alt=""></span>
-      <span class="card__price">₹1,600</span><span class="card__sub">Photochromatic<br>+ ₹1,200</span>
-    </button>
-    <button class="card" id="card-2x" data-pkg="2x" style="left:200px" aria-pressed="false">
-      <span class="card__lvl">2X</span><span class="card__view">Wide View</span><span class="card__chip">1.6 Index</span>
-      <span class="card__name">Lenskart <em>BLU</em></span>
-      <span class="card__thumb"><img src="../thumbs/2x.jpg?v=v2" alt=""></span>
-      <span class="card__price">₹5,000</span><span class="card__sub">Photochromatic<br>+ ₹2,000</span>
-    </button>
-    <button class="card" id="card-5x" data-pkg="5x" style="left:372px" aria-pressed="false">
-      <span class="card__lvl">5X</span><span class="card__view">Extra Wide View</span><span class="card__chip">Upto 1.67 Index</span>
-      <span class="card__name">Owndays <i>Japan</i> iShield <em>BLU+</em></span>
-      <span class="card__thumb"><img src="../thumbs/5x.jpg?v=v2" alt=""></span>
-      <span class="card__price">₹10,600</span><span class="card__sub">Photochromatic<br>+ ₹3,000</span>
-    </button>
-    <div class="other">Other lenses</div>
-    <div class="others" id="others">
-      <button class="card" id="card-3x" data-pkg="3x" aria-pressed="false">
+    <!-- ===== package selection: ONE horizontal scroller (Figma "Carousel content"): Top 3 box + Other lenses ===== -->
+    <div class="rail" id="rail">
+      <section class="reco" aria-label="Top 3 recommendations">
+        <div class="reco__band"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1.5l1.3 3.2 3.2 1.3-3.2 1.3L7 10.5 5.7 7.3 2.5 6l3.2-1.3z" fill="#2261d1"/><path d="M12 9.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" fill="#2261d1"/></svg>Top 3 recommendations</div>
+        <div class="reco__cards">
+        <button class="card is-on" id="card-1x" data-pkg="1x" aria-pressed="true">
+        <span class="card__lvl">1X</span><span class="card__view">Normal View</span><span class="card__chip">1.56 Index</span>
+        <span class="card__name">Lenskart Anti-Glare</span>
+        <span class="card__thumb"><img src="../thumbs/1x.jpg?v=v2" alt=""></span>
+        <span class="card__price">₹1,600</span><span class="card__sub">Photochromatic<br>+ ₹1,200</span>
+        </button>
+        <button class="card" id="card-2x" data-pkg="2x" aria-pressed="false">
+        <span class="card__lvl">2X</span><span class="card__view">Wide View</span><span class="card__chip">1.6 Index</span>
+        <span class="card__name">Lenskart <em>BLU</em></span>
+        <span class="card__thumb"><img src="../thumbs/2x.jpg?v=v2" alt=""></span>
+        <span class="card__price">₹5,000</span><span class="card__sub">Photochromatic<br>+ ₹2,000</span>
+        </button>
+        <button class="card" id="card-5x" data-pkg="5x" aria-pressed="false">
+        <span class="card__lvl">5X</span><span class="card__view">Extra Wide View</span><span class="card__chip">Upto 1.67 Index</span>
+        <span class="card__name">Owndays <i>Japan</i> iShield <em>BLU+</em></span>
+        <span class="card__thumb"><img src="../thumbs/5x.jpg?v=v2" alt=""></span>
+        <span class="card__price">₹10,600</span><span class="card__sub">Photochromatic<br>+ ₹3,000</span>
+        </button>
+        </div>
+      </section>
+      <section class="otherg" aria-label="Other lenses">
+        <div class="other">Other lenses</div>
+        <div class="others" id="others">
+        <button class="card" id="card-3x" data-pkg="3x" aria-pressed="false">
         <span class="card__lvl">3X</span><span class="card__view">Wider+ View</span><span class="card__chip">Upto 1.67 Index</span>
         <span class="card__name">Lenskart Premium <em>BLU</em> Thin</span>
         <span class="card__thumb"><img src="../thumbs/3x.jpg?v=v2" alt=""></span>
         <span class="card__price">₹6,600</span><span class="card__sub">Photochromatic<br>+ ₹2,500</span>
-      </button>
-      <button class="card" id="card-7x" data-pkg="7x" aria-pressed="false">
+        </button>
+        <button class="card" id="card-7x" data-pkg="7x" aria-pressed="false">
         <span class="card__lvl">7X</span><span class="card__view">Wider+ AI Adaptive View</span><span class="card__chip">Upto 1.74 Index</span>
         <span class="card__name">Owndays <i>Japan</i> <em>BLU+</em> Thin</span>
         <span class="card__thumb"><img src="../thumbs/7x.jpg?v=v2" alt=""></span>
         <span class="card__price">₹15,600</span><span class="card__sub">Photochromatic<br>+ ₹3,500</span>
-      </button>
-      <button class="card" id="card-10x" data-pkg="10x" aria-pressed="false">
+        </button>
+        <button class="card" id="card-10x" data-pkg="10x" aria-pressed="false">
         <span class="card__lvl">10X</span><span class="card__view">AI Adaptive View</span><span class="card__chip">Upto 1.67 Index</span>
         <span class="card__name">Rodenstock <em>AI Adaptive</em></span>
         <span class="card__thumb"><img src="../thumbs/10x.jpg?v=v2" alt=""></span>
         <span class="card__price">₹35,600</span><span class="card__sub">Photochromatic<br>+ ₹4,000</span>
-      </button>
+        </button>
+        </div>
+      </section>
     </div>
     <div class="fadeR"></div>
 
