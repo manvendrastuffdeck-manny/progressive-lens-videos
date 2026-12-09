@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloadable assets · Progressive lens</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";font-weight:500;src:url("../assets/fonts/PlusJakartaSans-Medium.woff2") format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;src:url("../assets/fonts/PlusJakartaSans-SemiBold.woff2") format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700 800;src:url("../assets/fonts/PlusJakartaSans-Bold.woff2") format("woff2")}
+:root{--bg:#000;--ink:#fff;--mute:#9a9a9a;--faint:#5e5e5e;--line:#222;--soft:#0f0f0f;--ease:cubic-bezier(.22,1,.36,1);--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:dark}
+body{margin:0;padding:48px var(--pad) 96px;background:var(--bg);color:var(--ink);font:500 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.kicker{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--mute)}
+h1{font-size:clamp(38px,6vw,76px);line-height:1;letter-spacing:-.045em;font-weight:500;margin:0 0 18px}
+h1 b,h2 b{font-weight:800}
+h2{font-size:clamp(26px,3.2vw,40px);line-height:1.1;letter-spacing:-.03em;font-weight:500;margin:0 0 8px}
+.sub{color:var(--mute);font-size:clamp(15px,1.4vw,18px);max-width:62ch;margin:0}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;background:#fff;color:#0a0a0a;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;transition:transform .2s var(--ease),background .2s}
+.btn:hover{background:#d9d9d9}.btn:active{transform:scale(.97)}
+.btn:focus-visible,.lot:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn.big{min-height:52px;padding:0 26px;font-size:15px}
+.btn::before{content:"↓";font-weight:800}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:40px 0 64px}
+.map div{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:var(--soft)}
+.map .k{font-size:13px;font-weight:800;color:var(--faint)}
+.map strong{display:block;font-size:18px;font-weight:800;margin:6px 0 2px}
+.map p{margin:0;color:var(--mute);font-size:14px}
+section{margin-top:56px}
+section>header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
+table{width:100%;border-collapse:collapse}
+thead th{text-align:left;padding:0 16px 12px;border-bottom:1px solid #3a3a3a;vertical-align:bottom}
+thead th small{display:block;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--faint);margin-top:2px}
+tbody th,tbody td{text-align:left;padding:18px 16px;border-bottom:1px solid var(--line);vertical-align:top;font-weight:500}
+tbody tr:hover{background:#070707}
+.lvl{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.view{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.name{display:block;font-weight:700;font-size:15px;margin-top:2px}
+.asset{display:flex;gap:14px;align-items:flex-start}
+.thumb,.lot{flex:none;border-radius:12px;overflow:hidden;background:#111;border:1px solid var(--line)}
+.thumb{width:136px;aspect-ratio:720/636}
+.lot{position:relative;width:108px;aspect-ratio:3/4;padding:0;cursor:pointer;display:block}
+.thumb img,.lot img{width:100%;height:100%;object-fit:cover;display:block}
+.lot svg{position:absolute;inset:0}
+.play,.tag{position:absolute;left:8px;bottom:8px;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;font-weight:700}
+.play::before{content:"▶ "}
+.lot.on .play{display:none}
+.ghost{cursor:default;opacity:.45}
+.meta{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.fname{display:block;font-weight:700;font-size:14px;white-space:nowrap}
+.spec{display:block;color:var(--mute);font-size:12.5px;line-height:1.45;max-width:26ch}
+td>.spec{max-width:none}
+.meta .btn{margin-top:6px;min-height:34px;padding:0 14px;font-size:13px}
+.pill{display:inline-block;padding:4px 12px;border:1px dashed #666;border-radius:999px;font-size:12px;font-weight:700;color:var(--mute)}
+.clip{width:120px;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#111;border:1px solid var(--line)}
+.clip video{width:100%;height:100%;object-fit:cover;display:block}
+td.n{color:var(--faint);font-weight:800;font-size:14px;width:48px}
+td.dl{text-align:right}
+.feat th .name{font-size:17px;margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.note{margin-top:56px;color:var(--faint);font-size:13px}
+@media (max-width:960px){
+  .map{grid-template-columns:1fr}
+  thead{display:none}
+  table,tbody,tr,th,td{display:block;width:100%}
+  tbody tr{border-bottom:1px solid #3a3a3a;padding:12px 0}
+  tbody th,tbody td{border:0;padding:10px 0}
+  tbody td[data-label]::before{content:attr(data-label);display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+  td.dl{text-align:left}td.n{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <div>
+      <p class="kicker lbl">Progressive lens · Tech handover</p>
+      <h1>Downloadable <b>assets</b></h1>
+      <p class="sub">Every file the iPad lens screen uses, sorted by where it sits on the screen. Each button downloads the file. The zip holds all of them in the same folders.</p>
+    </div>
+    <a class="btn big" href="progressive-lens-assets.zip" download>Download everything · 29.87 MB</a>
+  </div>
+
+  <div class="map">
+    <div><span class="k">01 · LEFT PANEL</span><strong>Card image</strong><p>One per package, inside the package card. JPG, 720 × 636.</p></div>
+    <div><span class="k">02 · RIGHT PANEL</span><strong>Corridor view + Lens view Lotties</strong><p>3:4 Lottie JSON, 720 × 960, 30 fps, seamless 6 s loop. The Corridor View / Lens View toggle switches between them.</p></div>
+    <div><span class="k">03 · BOTTOM LIST</span><strong>Feature videos</strong><p>One per lens feature, same for every package. 1:1 MP4, 1080 × 1080, 6 s loop.</p></div>
+  </div>
+
+  <section aria-labelledby="h-pkg">
+    <header><div><p class="kicker lbl">01 + 02 · Per package</p><h2 id="h-pkg">Card images and <b>Lotties</b></h2></div>
+    <p class="sub">6 card images · 6 Lotties, each under 2 MB. Click a Lottie preview to play the real file.</p></header>
+    <table>
+      <thead><tr>
+        <th class="lbl" scope="col">Package</th>
+        <th class="lbl" scope="col">Card image<small>Left panel · JPG</small></th>
+        <th class="lbl" scope="col">Corridor view<small>Right panel · Lottie 3:4</small></th>
+        <th class="lbl" scope="col">Lens view<small>Right panel · Lottie 3:4</small></th>
+      </tr></thead>
+      <tbody>
+<tr>
+<th scope="row" data-label="Package"><span class="lvl">1X</span><span class="view">Normal View</span><span class="name">Lenskart Anti-Glare</span></th>
+<td data-label="Card image"><div class="asset">
+  <div class="thumb"><img src="card-images/1X-card-image.jpg" alt="1X card image" loading="lazy"></div>
+  <div class="meta"><span class="fname">1X-card-image.jpg</span><span class="spec">JPG · 720 × 636 · 0.13 MB</span>
+  <a class="btn" href="card-images/1X-card-image.jpg" download>Download</a></div></div></td>
+<td data-label="Corridor view Lottie"><div class="asset na">
+  <div class="lot ghost"><img src="../v2/videos/1x-corridor-poster.jpg" alt="" loading="lazy"><span class="tag">Video only</span></div>
+  <div class="meta"><span class="pill">Not made yet</span><span class="spec">No Lottie for 1X yet. The prototype plays the MP4 for now.</span></div></div></td><td data-label="Lens view Lottie"><div class="asset na">
+  <div class="lot ghost"><img src="../v2/videos/1x-lens-poster.jpg" alt="" loading="lazy"><span class="tag">Video only</span></div>
+  <div class="meta"><span class="pill">Not made yet</span><span class="spec">No Lottie for 1X yet. The prototype plays the MP4 for now.</span></div></div></td>
+</tr><tr>
+<th scope="row" data-label="Package"><span class="lvl">2X</span><span class="view">Wide View</span><span class="name">Lenskart BLU</span></th>
+<td data-label="Card image"><div class="asset">
+  <div class="thumb"><img src="card-images/2X-card-image.jpg" alt="2X card image" loading="lazy"></div>
+  <div class="meta"><span class="fname">2X-card-image.jpg</span><span class="spec">JPG · 720 × 636 · 0.17 MB</span>
+  <a class="btn" href="card-images/2X-card-image.jpg" download>Download</a></div></div></td>
+<td data-label="Corridor view Lottie"><div class="asset na">
+  <div class="lot ghost"><img src="../v2/videos/2x-corridor-poster.jpg" alt="" loading="lazy"><span class="tag">Video only</span></div>
+  <div class="meta"><span class="pill">Not made yet</span><span class="spec">No Lottie for 2X yet. The prototype plays the MP4 for now.</span></div></div></td><td data-label="Lens view Lottie"><div class="asset na">
+  <div class="lot ghost"><img src="../v2/videos/2x-lens-poster.jpg" alt="" loading="lazy"><span class="tag">Video only</span></div>
+  <div class="meta"><span class="pill">Not made yet</span><span class="spec">No Lottie for 2X yet. The prototype plays the MP4 for now.</span></div></div></td>
+</tr><tr>
+<th scope="row" data-label="Package"><span class="lvl">3X</span><span class="view">Wider+ View</span><span class="name">Lenskart Premium BLU Thin</span></th>
+<td data-label="Card image"><div class="asset">
+  <div class="thumb"><img src="card-images/3X-card-image.jpg" alt="3X card image" loading="lazy"></div>
+  <div class="meta"><span class="fname">3X-card-image.jpg</span><span class="spec">JPG · 720 × 636 · 95 KB</span>
+  <a class="btn" href="card-images/3X-card-image.jpg" download>Download</a></div></div></td>
+<td data-label="Corridor view Lottie"><div class="asset">
+  <button class="lot" type="button" data-json="lottie/corridor-view/3X-corridor-view.json" aria-label="Play the 3X corridor view Lottie"><img src="../v2/videos/3x-corridor-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
+  <div class="meta"><span class="fname">3X-corridor-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 0.74 MB</span>
+  <a class="btn" href="lottie/corridor-view/3X-corridor-view.json" download>Download</a></div></div></td><td data-label="Lens view Lottie"><div class="asset">
+  <button class="lot" type="button" data-json="lottie/lens-view/3X-lens-view.json" aria-label="Play the 3X lens view Lottie"><img src="../v2/videos/3x-lens-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
+  <div class="meta"><span class="fname">3X-lens-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 1.33 MB</span>
+  <a class="btn" href="lottie/lens-view/3X-lens-view.json" download>Download</a></div></div></td>
+</tr><tr>
+<th scope="row" data-label="Package"><span class="lvl">5X</span><span class="view">Extra Wide View</span><span class="name">Owndays Japan iShield BLU+</span></th>
+<td data-label="Card image"><div class="asset">
+  <div class="thumb"><img src="card-images/5X-card-image.jpg" alt="5X card image" loading="lazy"></div>
+  <div class="meta"><span class="fname">5X-card-image.jpg</span><span class="spec">JPG · 720 × 636 · 93 KB</span>
+  <a class="btn" href="card-images/5X-card-image.jpg" download>Download</a></div></div></td>
+<td data-label="Corridor view Lottie"><div class="asset">
+  <button class="lot" type="button" data-json="lottie/corridor-view/5X-corridor-view.json" aria-label="Play the 5X corridor view Lottie"><img src="../v2/videos/5x-corridor-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
+  <div class="meta"><span class="fname">5X-corridor-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 0.72 MB</span>
+  <a class="btn" href="lottie/corridor-view/5X-corridor-view.json" download>Download</a></div></div></td><td data-label="Lens view Lottie"><div class="asset">
+  <button class="lot" type="button" data-json="lottie/lens-view/5X-lens-view.json" aria-label="Play the 5X lens view Lottie"><img src="../v2/videos/5x-lens-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
+  <div class="meta"><span class="fname">5X-lens-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 1.29 MB</span>
+  <a class="btn" href="lottie/lens-view/5X-lens-view.json" download>Download</a></div></div></td>
+</tr><tr>
+<th scope="row" data-label="Package"><span class="lvl">7X</span><span class="view">Wider+ AI Adaptive View</span><span class="name">Owndays Japan BLU+ Thin</span></th>
+<td data-label="Card image"><div class="asset">
+  <div class="thumb"><img src="card-images/7X-card-image.jpg" alt="7X card image" loading="lazy"></div>
+  <div class="meta"><span class="fname">7X-card-image.jpg</span><span class="spec">JPG · 720 × 636 · 0.11 MB</span>
+  <a class="btn" href="card-images/7X-card-image.jpg" download>Download</a></div></div></td>
+<td data-label="Corridor view Lottie"><div class="asset">
+  <button class="lot" type="button" data-json="lottie/corridor-view/7X-corridor-view.json" aria-label="Play the 7X corridor view Lottie"><img src="../v2/videos/7x-corridor-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
+  <div class="meta"><span class="fname">7X-corridor-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 1.09 MB</span>
+  <a class="btn" href="lottie/corridor-view/7X-corridor-view.json" download>Download</a></div></div></td><td data-label="Lens view Lottie"><div class="asset">
+  <button class="lot" type="button" data-json="lottie/lens-view/7X-lens-view.json" aria-label="Play the 7X lens view Lottie"><img src="../v2/videos/7x-lens-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
+  <div class="meta"><span class="fname">7X-lens-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 1.65 MB</span>
+  <a class="btn" href="lottie/lens-view/7X-lens-view.json" download>Download</a></div></div></td>
+</tr><tr>
+<th scope="row" data-label="Package"><span class="lvl">10X</span><span class="view">AI Adaptive View</span><span class="name">Rodenstock AI Adaptive</span></th>
+<td data-label="Card image"><div class="asset">
+  <div class="thumb"><img src="card-images/10X-card-image.jpg" alt="10X card image" loading="lazy"></div>
+  <div class="meta"><span class="fname">10X-card-image.jpg</span><span class="spec">JPG · 720 × 636 · 0.10 MB</span>
+  <a class="btn" href="card-images/10X-card-image.jpg" download>Download</a></div></div></td>
+<td data-label="Corridor view Lottie"><div class="asset na">
+  <div class="lot ghost"><img src="../v2/videos/10x-corridor-poster.jpg" alt="" loading="lazy"><span class="tag">Video only</span></div>
+  <div class="meta"><span class="pill">Not made yet</span><span class="spec">No Lottie for 10X yet. The prototype plays the MP4 for now.</span></div></div></td><td data-label="Lens view Lottie"><div class="asset na">
+  <div class="lot ghost"><img src="../v2/videos/10x-lens-poster.jpg" alt="" loading="lazy"><span class="tag">Video only</span></div>
+  <div class="meta"><span class="pill">Not made yet</span><span class="spec">No Lottie for 10X yet. The prototype plays the MP4 for now.</span></div></div></td>
+</tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="h-feat" class="feat">
+    <header><div><p class="kicker lbl">03 · Bottom list</p><h2 id="h-feat">Feature <b>videos</b></h2></div>
+    <p class="sub">11 clips, the finalized "Real life" set. The same clips serve every package.</p></header>
+    <table>
+      <thead><tr>
+        <th class="lbl" scope="col">#</th><th class="lbl" scope="col">Clip</th><th class="lbl" scope="col">Feature</th>
+        <th class="lbl" scope="col">File</th><th class="lbl" scope="col"><span class="sr">Download</span></th>
+      </tr></thead>
+      <tbody>
+<tr>
+<td class="n" data-label="#">01</td>
+<td data-label="Clip"><div class="clip"><video data-src="feature-videos/01-night-drive.mp4" poster="posters/01.jpg" muted loop playsinline preload="none"></video></div></td>
+<th scope="row" data-label="Feature"><span class="name">Night Drive</span><span class="view">Night tunnel drive</span></th>
+<td data-label="File"><span class="fname">01-night-drive.mp4</span><span class="spec">MP4 H.264 · 1:1 · 1080 × 1080 · 60 fps · 6 s · no sound · 1.93 MB</span></td>
+<td class="dl" data-label="Download"><a class="btn" href="feature-videos/01-night-drive.mp4" download>Download</a></td>
+</tr><tr>
+<td class="n" data-label="#">02</td>
+<td data-label="Clip"><div class="clip"><video data-src="feature-videos/02-optical-clarity.mp4" poster="posters/02.jpg" muted loop playsinline preload="none"></video></div></td>
+<th scope="row" data-label="Feature"><span class="name">Optical Clarity</span><span class="view">Sunflower in a pot</span></th>
+<td data-label="File"><span class="fname">02-optical-clarity.mp4</span><span class="spec">MP4 H.264 · 1:1 · 1080 × 1080 · 60 fps · 6 s · no sound · 1.90 MB</span></td>
+<td class="dl" data-label="Download"><a class="btn" href="feature-videos/02-optical-clarity.mp4" download>Download</a></td>
+</tr><tr>
+<td class="n" data-label="#">03</td>
+<td data-label="Clip"><div class="clip"><video data-src="feature-videos/03-scratch-resistant.mp4" poster="posters/03.jpg" muted loop playsinline preload="none"></video></div></td>
+<th scope="row" data-label="Feature"><span class="name">Scratch Resistant</span><span class="view">A Persian cat</span></th>
+<td data-label="File"><span class="fname">03-scratch-resistant.mp4</span><span class="spec">MP4 H.264 · 1:1 · 1080 × 1080 · 60 fps · 6 s · no sound · 1.94 MB</span></td>
+<td class="dl" data-label="Download"><a class="btn" href="feature-videos/03-scratch-resistant.mp4" download>Download</a></td>
+</tr><tr>
+<td class="n" data-label="#">04</td>
+<td data-label="Clip"><div class="clip"><video data-src="feature-videos/04-crack-resistant.mp4" poster="posters/04.jpg" muted loop playsinline preload="none"></video></div></td>
+<th scope="row" data-label="Feature"><span class="name">Crack Resistant</span><span class="view">Home with a wooden floor</span></th>
+<td data-label="File"><span class="fname">04-crack-resistant.mp4</span><span class="spec">MP4 H.264 · 1:1 · 1080 × 1080 · 60 fps · 6 s · no sound · 2.13 MB</span></td>
+<td class="dl" data-label="Download"><a class="btn" href="feature-videos/04-crack-resistant.mp4" download>Download</a></td>
+</tr><tr>
+<td class="n" data-label="#">05</td>
+<td data-label="Clip"><div class="clip"><video data-src="feature-videos/05-uv-400-sun-protection.mp4" poster="posters/05.jpg" muted loop playsinline preload="none"></video></div></td>
+<th scope="row" data-label="Feature"><span class="name">UV 400 Sun Protection</span><span class="view">First-person walk in the sun</span></th>
+<td data-label="File"><span class="fname">05-uv-400-sun-protection.mp4</span><span class="spec">MP4 H.264 · 1:1 · 1080 × 1080 · 60 fps · 6 s · no sound · 2.87 MB</span></td>
+<td class="dl" data-label="Download"><a class="btn" href="feature-videos/05-uv-400-sun-protection.mp4" download>Download</a></td>
+</tr><tr>
+<td class="n" data-label="#">06</td>
+<td data-label="Clip"><div class="clip"><video data-src="feature-videos/06-blue-light-block.mp4" poster="posters/06.jpg" muted loop playsinline preload="none"></video></div></td>
+<th scope="row" data-label="Feature"><span class="name">Blue Light Block</span><span class="view">Home office at night</span></th>
+<td data-label="File"><span class="fname">06-blue-light-block.mp4</span><span class="spec">MP4 H.264 · 1:1 · 1080 × 1080 · 60 fps · 6 s · no sound · 1.25 MB</span></td>
+<td class="dl" data-label="Download"><a class="btn" href="feature-videos/06-blue-light-block.mp4" download>Download</a></td>
+</tr><tr>
+<td class="n" data-label="#">07</td>
+<td data-label="Clip"><div class="clip"><video data-src="feature-videos/07-anti-glare.mp4" poster="posters/07.jpg" muted loop playsinline preload="none"></video></div></td>
+<th scope="row" data-label="Feature"><span class="name">Anti-Glare</span><span class="view">Bright office with screen glare</span></th>
+<td data-label="File"><span class="fname">07-anti-glare.mp4</span><span class="spec">MP4 H.264 · 1:1 · 1080 × 1080 · 60 fps · 6 s · no sound · 0.71 MB</span></td>
+<td class="dl" data-label="Download"><a class="btn" href="feature-videos/07-anti-glare.mp4" download>Download</a></td>
+</tr><tr>
+<td class="n" data-label="#">08</td>
+<td data-label="Clip"><div class="clip"><video data-src="feature-videos/08-smudge-resistant.mp4" poster="posters/08.jpg" muted loop playsinline preload="none"></video></div></td>
+<th scope="row" data-label="Feature"><span class="name">Smudge Resistant</span><span class="view">Child wiping smudged lenses at night</span></th>
+<td data-label="File"><span class="fname">08-smudge-resistant.mp4</span><span class="spec">MP4 H.264 · 1:1 · 1080 × 1080 · 60 fps · 6 s · no sound · 1.88 MB</span></td>
+<td class="dl" data-label="Download"><a class="btn" href="feature-videos/08-smudge-resistant.mp4" download>Download</a></td>
+</tr><tr>
+<td class="n" data-label="#">09</td>
+<td data-label="Clip"><div class="clip"><video data-src="feature-videos/09-photochromatic-coating.mp4" poster="posters/09.jpg" muted loop playsinline preload="none"></video></div></td>
+<th scope="row" data-label="Feature"><span class="name">Photochromatic Coating</span><span class="view">Walk out into the garden</span></th>
+<td data-label="File"><span class="fname">09-photochromatic-coating.mp4</span><span class="spec">MP4 H.264 · 1:1 · 1080 × 1080 · 60 fps · 6 s · no sound · 2.51 MB</span></td>
+<td class="dl" data-label="Download"><a class="btn" href="feature-videos/09-photochromatic-coating.mp4" download>Download</a></td>
+</tr><tr>
+<td class="n" data-label="#">10</td>
+<td data-label="Clip"><div class="clip"><video data-src="feature-videos/10-infrared-protection.mp4" poster="posters/10.jpg" muted loop playsinline preload="none"></video></div></td>
+<th scope="row" data-label="Feature"><span class="name">Infrared Protection</span><span class="view">Long desert road at golden hour</span></th>
+<td data-label="File"><span class="fname">10-infrared-protection.mp4</span><span class="spec">MP4 H.264 · 1:1 · 1080 × 1080 · 60 fps · 6 s · no sound · 2.46 MB</span></td>
+<td class="dl" data-label="Download"><a class="btn" href="feature-videos/10-infrared-protection.mp4" download>Download</a></td>
+</tr><tr>
+<td class="n" data-label="#">11</td>
+<td data-label="Clip"><div class="clip"><video data-src="feature-videos/11-smooth-power-transition.mp4" poster="posters/11.jpg" muted loop playsinline preload="none"></video></div></td>
+<th scope="row" data-label="Feature"><span class="name">Smooth Power Transition</span><span class="view">Gaze moving from far to near</span></th>
+<td data-label="File"><span class="fname">11-smooth-power-transition.mp4</span><span class="spec">MP4 H.264 · 1:1 · 1080 × 1080 · 60 fps · 6 s · no sound · 2.77 MB</span></td>
+<td class="dl" data-label="Download"><a class="btn" href="feature-videos/11-smooth-power-transition.mp4" download>Download</a></td>
+</tr>
+      </tbody>
+    </table>
+  </section>
+
+  <p class="note">Lotties play in lottie-web and in the LottieFiles player (dotLottie). They are the same loops as the Version 2 tab.</p>
+</main>
+<script src="lottie.min.js" defer></script>
+<script>
+document.querySelectorAll('button.lot').forEach(b => b.addEventListener('click', () => {
+  if (b.anim) { b.anim.isPaused ? b.anim.play() : b.anim.pause(); return; }
+  if (!window.lottie) return;
+  b.classList.add('on');
+  b.anim = lottie.loadAnimation({ container: b, renderer: 'svg', loop: true, autoplay: true, path: b.dataset.json });
+  b.anim.addEventListener('DOMLoaded', () => { const i = b.querySelector('img'); if (i) i.style.visibility = 'hidden'; });
+}));
+const io = new IntersectionObserver(es => es.forEach(en => {
+  const v = en.target;
+  if (en.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+}), { rootMargin: '200px' });
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.clip video').forEach(v => io.observe(v));
+else document.querySelectorAll('.clip video').forEach(v => { v.src = v.dataset.src; v.controls = true; });
+</script>
+</body>
+</html>

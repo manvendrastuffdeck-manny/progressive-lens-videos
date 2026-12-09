@@ -9,14 +9,14 @@
 @font-face{font-family:"Plus Jakarta Sans";font-weight:600;src:url("assets/fonts/PlusJakartaSans-SemiBold.woff2") format("woff2")}
 @font-face{font-family:"Plus Jakarta Sans";font-weight:700;src:url("assets/fonts/PlusJakartaSans-Bold.woff2") format("woff2")}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#16162a;font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+html,body{margin:0;height:100%;background:#000;font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
 body{display:flex;flex-direction:column}
-.tabs{flex:none;display:flex;align-items:center;gap:6px;padding:10px 20px 0;border-bottom:1px solid #2c2c48}
-.tabs a{display:inline-flex;flex-direction:column;justify-content:center;min-height:44px;padding:4px 16px 8px;color:#9a9ac0;text-decoration:none;font-size:14px;font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
-.tabs a small{font-size:12px;font-weight:600;color:#6e6e96}
-.tabs a[aria-current=page]{color:#fff;border-bottom-color:#00b894}
-.tabs a[aria-current=page] small{color:#9a9ac0}
-.tabs a:focus-visible{outline:2px solid #00b894;outline-offset:2px;border-radius:6px}
+.tabs{flex:none;display:flex;align-items:center;gap:6px;padding:10px 20px 0;border-bottom:1px solid #222}
+.tabs a{display:inline-flex;flex-direction:column;justify-content:center;min-height:44px;padding:4px 16px 8px;color:#9a9a9a;text-decoration:none;font-size:14px;font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a small{font-size:12px;font-weight:600;color:#6b6b6b}
+.tabs a[aria-current=page]{color:#fff;border-bottom-color:#fff}
+.tabs a[aria-current=page] small{color:#9a9a9a}
+.tabs a:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
 iframe{flex:1;width:100%;border:0;display:block}
 </style>
 </head>
@@ -24,13 +24,14 @@ iframe{flex:1;width:100%;border:0;display:block}
 <nav class="tabs" aria-label="Versions">
   <a href="#v1" data-src="prototype/index.html">Version 1<small>Red lines, expands from narrow</small></a>
   <a href="#v2" data-src="v2/prototype/index.html">Version 2<small>Green lines, starts at the package</small></a>
+  <a href="#assets" data-src="downloads/index.html">Downloadable assets<small>Card images, Lotties, feature videos</small></a>
 </nav>
-<iframe id="f" title="iPad prototype"></iframe>
+<iframe id="f" title="Progressive lens"></iframe>
 <script>
 {
   const f = document.getElementById('f'), tabs = [...document.querySelectorAll('.tabs a')];
   function show() {
-    const id = location.hash.slice(1) === 'v1' ? 'v1' : 'v2';
+    const h = location.hash.slice(1), id = ['v1', 'assets'].includes(h) ? h : 'v2';
     const t = tabs.find(a => a.hash === '#' + id);
     tabs.forEach(a => a.setAttribute('aria-current', a === t ? 'page' : 'false'));
     const src = new URL(t.dataset.src, location.href).href;

@@ -4,7 +4,7 @@
 
 :root{--navy:#000042;--green:#007a66;--blue:#2261d1}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#16162a;font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{margin:0;height:100%;background:#000;font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .bar{height:44px;display:flex;align-items:center;gap:16px;padding:0 20px;color:#fff;font-size:13px}
 .bar b{font-weight:700}.bar span{color:#9a9ac0;font-weight:500}
 
