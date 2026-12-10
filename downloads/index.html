@@ -65,6 +65,18 @@ td.dl{text-align:right}
 .feat th .name{font-size:17px;margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .note{margin-top:56px;color:var(--faint);font-size:13px}
+details.archive{margin-top:28px;border:1px solid var(--line);border-radius:16px;background:var(--soft);overflow:hidden}
+details.archive>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;transition:background .2s}
+details.archive>summary::-webkit-details-marker{display:none}
+details.archive>summary:hover{background:#141414}
+details.archive>summary:focus-visible{outline:2px solid #fff;outline-offset:-2px;border-radius:16px}
+.arch-head{display:flex;flex-direction:column;gap:4px;min-width:0}
+.arch-title{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.arch-sub{color:var(--mute);font-size:13.5px}
+.chev{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-size:14px;transition:transform .25s var(--ease),background .2s}
+details.archive[open]>summary{border-bottom:1px solid var(--line)}
+details.archive[open]>summary .chev{transform:rotate(180deg);background:#1b1b1b}
+.arch-body{padding:18px 22px 8px}
 @media (max-width:960px){
   .map{grid-template-columns:1fr}
   thead{display:none}
@@ -73,6 +85,7 @@ td.dl{text-align:right}
   tbody th,tbody td{border:0;padding:10px 0}
   tbody td[data-label]::before{content:attr(data-label);display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
   td.dl{text-align:left}td.n{display:none}
+  details.archive>summary,.arch-body{padding-left:16px;padding-right:16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -83,9 +96,9 @@ td.dl{text-align:right}
     <div>
       <p class="kicker lbl">Progressive lens · Tech handover</p>
       <h1>Downloadable <b>assets</b></h1>
-      <p class="sub">Every file the iPad lens screen uses, sorted by where it sits on the screen. Each button downloads the file. The zip holds all of them in the same folders.</p>
+      <p class="sub">Every file the iPad lens screen uses, sorted by where it sits on the screen. Each button downloads the file. The zip holds all active files in the same folders.</p>
     </div>
-    <a class="btn big" href="progressive-lens-assets.zip" download>Download everything · 29.87 MB</a>
+    <a class="btn big" href="progressive-lens-assets.zip" download>Download everything · 29.04 MB</a>
   </div>
 
   <div class="map">
@@ -95,8 +108,8 @@ td.dl{text-align:right}
   </div>
 
   <section aria-labelledby="h-pkg">
-    <header><div><p class="kicker lbl">01 + 02 · Per package</p><h2 id="h-pkg">Card images and <b>Lotties</b></h2></div>
-    <p class="sub">6 card images · 6 Lotties, each under 2 MB. Click a Lottie preview to play the real file.</p></header>
+    <header><div><p class="kicker lbl">01 + 02 · Per package · Reference background</p><h2 id="h-pkg">Card images and <b>Lotties</b></h2></div>
+    <p class="sub">3 card images · 6 Lotties (3X, 5X, 7X), each under 2 MB. Click a Lottie preview to play the real file.</p></header>
     <table>
       <thead><tr>
         <th class="lbl" scope="col">Package</th>
@@ -106,52 +119,30 @@ td.dl{text-align:right}
       </tr></thead>
       <tbody>
 <tr>
-<th scope="row" data-label="Package"><span class="lvl">1X</span><span class="view">Normal View</span><span class="name">Lenskart Anti-Glare</span></th>
-<td data-label="Card image"><div class="asset">
-  <div class="thumb"><img src="card-images/1X-card-image.jpg" alt="1X card image" loading="lazy"></div>
-  <div class="meta"><span class="fname">1X-card-image.jpg</span><span class="spec">JPG · 720 × 636 · 0.13 MB</span>
-  <a class="btn" href="card-images/1X-card-image.jpg" download>Download</a></div></div></td>
-<td data-label="Corridor view Lottie"><div class="asset na">
-  <div class="lot ghost"><img src="../v2/videos/1x-corridor-poster.jpg" alt="" loading="lazy"><span class="tag">Video only</span></div>
-  <div class="meta"><span class="pill">Not made yet</span><span class="spec">No Lottie for 1X yet. The prototype plays the MP4 for now.</span></div></div></td><td data-label="Lens view Lottie"><div class="asset na">
-  <div class="lot ghost"><img src="../v2/videos/1x-lens-poster.jpg" alt="" loading="lazy"><span class="tag">Video only</span></div>
-  <div class="meta"><span class="pill">Not made yet</span><span class="spec">No Lottie for 1X yet. The prototype plays the MP4 for now.</span></div></div></td>
-</tr><tr>
-<th scope="row" data-label="Package"><span class="lvl">2X</span><span class="view">Wide View</span><span class="name">Lenskart BLU</span></th>
-<td data-label="Card image"><div class="asset">
-  <div class="thumb"><img src="card-images/2X-card-image.jpg" alt="2X card image" loading="lazy"></div>
-  <div class="meta"><span class="fname">2X-card-image.jpg</span><span class="spec">JPG · 720 × 636 · 0.17 MB</span>
-  <a class="btn" href="card-images/2X-card-image.jpg" download>Download</a></div></div></td>
-<td data-label="Corridor view Lottie"><div class="asset na">
-  <div class="lot ghost"><img src="../v2/videos/2x-corridor-poster.jpg" alt="" loading="lazy"><span class="tag">Video only</span></div>
-  <div class="meta"><span class="pill">Not made yet</span><span class="spec">No Lottie for 2X yet. The prototype plays the MP4 for now.</span></div></div></td><td data-label="Lens view Lottie"><div class="asset na">
-  <div class="lot ghost"><img src="../v2/videos/2x-lens-poster.jpg" alt="" loading="lazy"><span class="tag">Video only</span></div>
-  <div class="meta"><span class="pill">Not made yet</span><span class="spec">No Lottie for 2X yet. The prototype plays the MP4 for now.</span></div></div></td>
-</tr><tr>
 <th scope="row" data-label="Package"><span class="lvl">3X</span><span class="view">Wider+ View</span><span class="name">Lenskart Premium BLU Thin</span></th>
 <td data-label="Card image"><div class="asset">
   <div class="thumb"><img src="card-images/3X-card-image.jpg" alt="3X card image" loading="lazy"></div>
-  <div class="meta"><span class="fname">3X-card-image.jpg</span><span class="spec">JPG · 720 × 636 · 95 KB</span>
+  <div class="meta"><span class="fname">3X-card-image.jpg</span><span class="spec">JPG · 720 × 636 · 0.10 MB</span>
   <a class="btn" href="card-images/3X-card-image.jpg" download>Download</a></div></div></td>
 <td data-label="Corridor view Lottie"><div class="asset">
-  <button class="lot" type="button" data-json="lottie/corridor-view/3X-corridor-view.json" aria-label="Play the 3X corridor view Lottie"><img src="../v2/videos/3x-corridor-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
-  <div class="meta"><span class="fname">3X-corridor-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 0.74 MB</span>
+  <button class="lot" type="button" data-json="lottie/corridor-view/3X-corridor-view.json" aria-label="Play the 3X corridor view Lottie"><img src="posters/3x-corridor-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
+  <div class="meta"><span class="fname">3X-corridor-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 0.78 MB</span>
   <a class="btn" href="lottie/corridor-view/3X-corridor-view.json" download>Download</a></div></div></td><td data-label="Lens view Lottie"><div class="asset">
-  <button class="lot" type="button" data-json="lottie/lens-view/3X-lens-view.json" aria-label="Play the 3X lens view Lottie"><img src="../v2/videos/3x-lens-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
-  <div class="meta"><span class="fname">3X-lens-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 1.33 MB</span>
+  <button class="lot" type="button" data-json="lottie/lens-view/3X-lens-view.json" aria-label="Play the 3X lens view Lottie"><img src="posters/3x-lens-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
+  <div class="meta"><span class="fname">3X-lens-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 1.37 MB</span>
   <a class="btn" href="lottie/lens-view/3X-lens-view.json" download>Download</a></div></div></td>
 </tr><tr>
 <th scope="row" data-label="Package"><span class="lvl">5X</span><span class="view">Extra Wide View</span><span class="name">Owndays Japan iShield BLU+</span></th>
 <td data-label="Card image"><div class="asset">
   <div class="thumb"><img src="card-images/5X-card-image.jpg" alt="5X card image" loading="lazy"></div>
-  <div class="meta"><span class="fname">5X-card-image.jpg</span><span class="spec">JPG · 720 × 636 · 93 KB</span>
+  <div class="meta"><span class="fname">5X-card-image.jpg</span><span class="spec">JPG · 720 × 636 · 0.11 MB</span>
   <a class="btn" href="card-images/5X-card-image.jpg" download>Download</a></div></div></td>
 <td data-label="Corridor view Lottie"><div class="asset">
-  <button class="lot" type="button" data-json="lottie/corridor-view/5X-corridor-view.json" aria-label="Play the 5X corridor view Lottie"><img src="../v2/videos/5x-corridor-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
-  <div class="meta"><span class="fname">5X-corridor-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 0.72 MB</span>
+  <button class="lot" type="button" data-json="lottie/corridor-view/5X-corridor-view.json" aria-label="Play the 5X corridor view Lottie"><img src="posters/5x-corridor-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
+  <div class="meta"><span class="fname">5X-corridor-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 0.78 MB</span>
   <a class="btn" href="lottie/corridor-view/5X-corridor-view.json" download>Download</a></div></div></td><td data-label="Lens view Lottie"><div class="asset">
-  <button class="lot" type="button" data-json="lottie/lens-view/5X-lens-view.json" aria-label="Play the 5X lens view Lottie"><img src="../v2/videos/5x-lens-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
-  <div class="meta"><span class="fname">5X-lens-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 1.29 MB</span>
+  <button class="lot" type="button" data-json="lottie/lens-view/5X-lens-view.json" aria-label="Play the 5X lens view Lottie"><img src="posters/5x-lens-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
+  <div class="meta"><span class="fname">5X-lens-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 1.35 MB</span>
   <a class="btn" href="lottie/lens-view/5X-lens-view.json" download>Download</a></div></div></td>
 </tr><tr>
 <th scope="row" data-label="Package"><span class="lvl">7X</span><span class="view">Wider+ AI Adaptive View</span><span class="name">Owndays Japan BLU+ Thin</span></th>
@@ -160,26 +151,111 @@ td.dl{text-align:right}
   <div class="meta"><span class="fname">7X-card-image.jpg</span><span class="spec">JPG · 720 × 636 · 0.11 MB</span>
   <a class="btn" href="card-images/7X-card-image.jpg" download>Download</a></div></div></td>
 <td data-label="Corridor view Lottie"><div class="asset">
-  <button class="lot" type="button" data-json="lottie/corridor-view/7X-corridor-view.json" aria-label="Play the 7X corridor view Lottie"><img src="../v2/videos/7x-corridor-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
-  <div class="meta"><span class="fname">7X-corridor-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 1.09 MB</span>
+  <button class="lot" type="button" data-json="lottie/corridor-view/7X-corridor-view.json" aria-label="Play the 7X corridor view Lottie"><img src="posters/7x-corridor-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
+  <div class="meta"><span class="fname">7X-corridor-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 0.77 MB</span>
   <a class="btn" href="lottie/corridor-view/7X-corridor-view.json" download>Download</a></div></div></td><td data-label="Lens view Lottie"><div class="asset">
-  <button class="lot" type="button" data-json="lottie/lens-view/7X-lens-view.json" aria-label="Play the 7X lens view Lottie"><img src="../v2/videos/7x-lens-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
-  <div class="meta"><span class="fname">7X-lens-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 1.65 MB</span>
+  <button class="lot" type="button" data-json="lottie/lens-view/7X-lens-view.json" aria-label="Play the 7X lens view Lottie"><img src="posters/7x-lens-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
+  <div class="meta"><span class="fname">7X-lens-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 1.33 MB</span>
   <a class="btn" href="lottie/lens-view/7X-lens-view.json" download>Download</a></div></div></td>
+</tr>
+      </tbody>
+    </table>
+
+    <details class="archive">
+      <summary>
+        <div class="arch-head">
+          <span class="lbl">Archive</span>
+          <span class="arch-title">Previous per-use-case renders (1X–10X)</span>
+          <span class="arch-sub">6 card images · 6 Lotties from the earlier per-scene set</span>
+        </div>
+        <span class="chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="arch-body">
+        <table>
+          <thead><tr>
+            <th class="lbl" scope="col">Package</th>
+            <th class="lbl" scope="col">Card image<small>Left panel · JPG</small></th>
+            <th class="lbl" scope="col">Corridor view<small>Right panel · Lottie 3:4</small></th>
+            <th class="lbl" scope="col">Lens view<small>Right panel · Lottie 3:4</small></th>
+          </tr></thead>
+          <tbody>
+<tr>
+<th scope="row" data-label="Package"><span class="lvl">1X</span><span class="view">Normal View</span><span class="name">Lenskart Anti-Glare</span></th>
+<td data-label="Card image"><div class="asset">
+  <div class="thumb"><img src="archive/card-images/1X-card-image.jpg" alt="1X card image" loading="lazy"></div>
+  <div class="meta"><span class="fname">1X-card-image.jpg</span><span class="spec">JPG · 720 × 636 · 0.13 MB</span>
+  <a class="btn" href="archive/card-images/1X-card-image.jpg" download>Download</a></div></div></td>
+<td data-label="Corridor view Lottie"><div class="asset na">
+  <div class="lot ghost"><img src="../v2/videos/1x-corridor-poster.jpg" alt="" loading="lazy"><span class="tag">Video only</span></div>
+  <div class="meta"><span class="pill">Not made yet</span><span class="spec">No Lottie for 1X yet. The prototype plays the MP4 for now.</span></div></div></td><td data-label="Lens view Lottie"><div class="asset na">
+  <div class="lot ghost"><img src="../v2/videos/1x-lens-poster.jpg" alt="" loading="lazy"><span class="tag">Video only</span></div>
+  <div class="meta"><span class="pill">Not made yet</span><span class="spec">No Lottie for 1X yet. The prototype plays the MP4 for now.</span></div></div></td>
+</tr><tr>
+<th scope="row" data-label="Package"><span class="lvl">2X</span><span class="view">Wide View</span><span class="name">Lenskart BLU</span></th>
+<td data-label="Card image"><div class="asset">
+  <div class="thumb"><img src="archive/card-images/2X-card-image.jpg" alt="2X card image" loading="lazy"></div>
+  <div class="meta"><span class="fname">2X-card-image.jpg</span><span class="spec">JPG · 720 × 636 · 0.17 MB</span>
+  <a class="btn" href="archive/card-images/2X-card-image.jpg" download>Download</a></div></div></td>
+<td data-label="Corridor view Lottie"><div class="asset na">
+  <div class="lot ghost"><img src="../v2/videos/2x-corridor-poster.jpg" alt="" loading="lazy"><span class="tag">Video only</span></div>
+  <div class="meta"><span class="pill">Not made yet</span><span class="spec">No Lottie for 2X yet. The prototype plays the MP4 for now.</span></div></div></td><td data-label="Lens view Lottie"><div class="asset na">
+  <div class="lot ghost"><img src="../v2/videos/2x-lens-poster.jpg" alt="" loading="lazy"><span class="tag">Video only</span></div>
+  <div class="meta"><span class="pill">Not made yet</span><span class="spec">No Lottie for 2X yet. The prototype plays the MP4 for now.</span></div></div></td>
+</tr><tr>
+<th scope="row" data-label="Package"><span class="lvl">3X</span><span class="view">Wider+ View</span><span class="name">Lenskart Premium BLU Thin</span></th>
+<td data-label="Card image"><div class="asset">
+  <div class="thumb"><img src="archive/card-images/3X-card-image.jpg" alt="3X card image" loading="lazy"></div>
+  <div class="meta"><span class="fname">3X-card-image.jpg</span><span class="spec">JPG · 720 × 636 · 95 KB</span>
+  <a class="btn" href="archive/card-images/3X-card-image.jpg" download>Download</a></div></div></td>
+<td data-label="Corridor view Lottie"><div class="asset">
+  <button class="lot" type="button" data-json="archive/lottie/corridor-view/3X-corridor-view.json" aria-label="Play the 3X corridor view Lottie"><img src="../v2/videos/3x-corridor-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
+  <div class="meta"><span class="fname">3X-corridor-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 0.74 MB</span>
+  <a class="btn" href="archive/lottie/corridor-view/3X-corridor-view.json" download>Download</a></div></div></td><td data-label="Lens view Lottie"><div class="asset">
+  <button class="lot" type="button" data-json="archive/lottie/lens-view/3X-lens-view.json" aria-label="Play the 3X lens view Lottie"><img src="../v2/videos/3x-lens-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
+  <div class="meta"><span class="fname">3X-lens-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 1.33 MB</span>
+  <a class="btn" href="archive/lottie/lens-view/3X-lens-view.json" download>Download</a></div></div></td>
+</tr><tr>
+<th scope="row" data-label="Package"><span class="lvl">5X</span><span class="view">Extra Wide View</span><span class="name">Owndays Japan iShield BLU+</span></th>
+<td data-label="Card image"><div class="asset">
+  <div class="thumb"><img src="archive/card-images/5X-card-image.jpg" alt="5X card image" loading="lazy"></div>
+  <div class="meta"><span class="fname">5X-card-image.jpg</span><span class="spec">JPG · 720 × 636 · 93 KB</span>
+  <a class="btn" href="archive/card-images/5X-card-image.jpg" download>Download</a></div></div></td>
+<td data-label="Corridor view Lottie"><div class="asset">
+  <button class="lot" type="button" data-json="archive/lottie/corridor-view/5X-corridor-view.json" aria-label="Play the 5X corridor view Lottie"><img src="../v2/videos/5x-corridor-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
+  <div class="meta"><span class="fname">5X-corridor-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 0.72 MB</span>
+  <a class="btn" href="archive/lottie/corridor-view/5X-corridor-view.json" download>Download</a></div></div></td><td data-label="Lens view Lottie"><div class="asset">
+  <button class="lot" type="button" data-json="archive/lottie/lens-view/5X-lens-view.json" aria-label="Play the 5X lens view Lottie"><img src="../v2/videos/5x-lens-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
+  <div class="meta"><span class="fname">5X-lens-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 1.29 MB</span>
+  <a class="btn" href="archive/lottie/lens-view/5X-lens-view.json" download>Download</a></div></div></td>
+</tr><tr>
+<th scope="row" data-label="Package"><span class="lvl">7X</span><span class="view">Wider+ AI Adaptive View</span><span class="name">Owndays Japan BLU+ Thin</span></th>
+<td data-label="Card image"><div class="asset">
+  <div class="thumb"><img src="archive/card-images/7X-card-image.jpg" alt="7X card image" loading="lazy"></div>
+  <div class="meta"><span class="fname">7X-card-image.jpg</span><span class="spec">JPG · 720 × 636 · 0.11 MB</span>
+  <a class="btn" href="archive/card-images/7X-card-image.jpg" download>Download</a></div></div></td>
+<td data-label="Corridor view Lottie"><div class="asset">
+  <button class="lot" type="button" data-json="archive/lottie/corridor-view/7X-corridor-view.json" aria-label="Play the 7X corridor view Lottie"><img src="../v2/videos/7x-corridor-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
+  <div class="meta"><span class="fname">7X-corridor-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 1.09 MB</span>
+  <a class="btn" href="archive/lottie/corridor-view/7X-corridor-view.json" download>Download</a></div></div></td><td data-label="Lens view Lottie"><div class="asset">
+  <button class="lot" type="button" data-json="archive/lottie/lens-view/7X-lens-view.json" aria-label="Play the 7X lens view Lottie"><img src="../v2/videos/7x-lens-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
+  <div class="meta"><span class="fname">7X-lens-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 1.65 MB</span>
+  <a class="btn" href="archive/lottie/lens-view/7X-lens-view.json" download>Download</a></div></div></td>
 </tr><tr>
 <th scope="row" data-label="Package"><span class="lvl">10X</span><span class="view">AI Adaptive View</span><span class="name">Rodenstock AI Adaptive</span></th>
 <td data-label="Card image"><div class="asset">
-  <div class="thumb"><img src="card-images/10X-card-image.jpg" alt="10X card image" loading="lazy"></div>
+  <div class="thumb"><img src="archive/card-images/10X-card-image.jpg" alt="10X card image" loading="lazy"></div>
   <div class="meta"><span class="fname">10X-card-image.jpg</span><span class="spec">JPG · 720 × 636 · 0.10 MB</span>
-  <a class="btn" href="card-images/10X-card-image.jpg" download>Download</a></div></div></td>
+  <a class="btn" href="archive/card-images/10X-card-image.jpg" download>Download</a></div></div></td>
 <td data-label="Corridor view Lottie"><div class="asset na">
   <div class="lot ghost"><img src="../v2/videos/10x-corridor-poster.jpg" alt="" loading="lazy"><span class="tag">Video only</span></div>
   <div class="meta"><span class="pill">Not made yet</span><span class="spec">No Lottie for 10X yet. The prototype plays the MP4 for now.</span></div></div></td><td data-label="Lens view Lottie"><div class="asset na">
   <div class="lot ghost"><img src="../v2/videos/10x-lens-poster.jpg" alt="" loading="lazy"><span class="tag">Video only</span></div>
   <div class="meta"><span class="pill">Not made yet</span><span class="spec">No Lottie for 10X yet. The prototype plays the MP4 for now.</span></div></div></td>
 </tr>
-      </tbody>
-    </table>
+          </tbody>
+        </table>
+      </div>
+    </details>
   </section>
 
   <section aria-labelledby="h-feat" class="feat">
@@ -262,7 +338,7 @@ td.dl{text-align:right}
     </table>
   </section>
 
-  <p class="note">Lotties play in lottie-web and in the LottieFiles player (dotLottie). They are the same loops as the Version 2 tab.</p>
+  <p class="note">Lotties play in lottie-web and in the LottieFiles player (dotLottie). Current 3X, 5X, and 7X assets use the kitchen reference background; earlier per-use-case renders are in Archive above.</p>
 </main>
 <script src="lottie.min.js" defer></script>
 <script>
