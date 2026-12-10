@@ -65,18 +65,20 @@ td.dl{text-align:right}
 .feat th .name{font-size:17px;margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .note{margin-top:56px;color:var(--faint);font-size:13px}
-details.archive{margin-top:28px;border:1px solid var(--line);border-radius:16px;background:var(--soft);overflow:hidden}
+details.archive{margin-top:28px;border:1px solid rgba(239,68,68,.45);border-radius:16px;background:rgba(127,29,29,.22);overflow:hidden}
 details.archive>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;transition:background .2s}
 details.archive>summary::-webkit-details-marker{display:none}
-details.archive>summary:hover{background:#141414}
-details.archive>summary:focus-visible{outline:2px solid #fff;outline-offset:-2px;border-radius:16px}
-.arch-head{display:flex;flex-direction:column;gap:4px;min-width:0}
-.arch-title{font-size:18px;font-weight:800;letter-spacing:-.02em}
-.arch-sub{color:var(--mute);font-size:13.5px}
-.chev{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-size:14px;transition:transform .25s var(--ease),background .2s}
-details.archive[open]>summary{border-bottom:1px solid var(--line)}
-details.archive[open]>summary .chev{transform:rotate(180deg);background:#1b1b1b}
+details.archive>summary:hover{background:rgba(153,27,27,.34)}
+details.archive>summary:focus-visible{outline:2px solid #f87171;outline-offset:-2px;border-radius:16px}
+.arch-head{display:flex;flex-direction:column;gap:5px;min-width:0}
+.arch-badge{display:inline-block;align-self:flex-start;padding:3px 10px;border-radius:999px;background:rgba(239,68,68,.22);border:1px solid rgba(248,113,113,.55);color:#fca5a5;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.arch-title{font-size:18px;font-weight:800;letter-spacing:-.02em;color:#fee2e2}
+.arch-sub{color:#fca5a5;font-size:13.5px}
+.chev{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;border:1px solid rgba(248,113,113,.5);color:#fca5a5;background:rgba(239,68,68,.14);font-size:14px;transition:transform .25s var(--ease),background .2s}
+details.archive[open]>summary{border-bottom:1px solid rgba(239,68,68,.38)}
+details.archive[open]>summary .chev{transform:rotate(180deg);background:rgba(239,68,68,.28)}
 .arch-body{padding:18px 22px 8px}
+.arch-body tbody tr:last-child th,.arch-body tbody tr:last-child td{border-bottom:0}
 @media (max-width:960px){
   .map{grid-template-columns:1fr}
   thead{display:none}
@@ -98,7 +100,7 @@ details.archive[open]>summary .chev{transform:rotate(180deg);background:#1b1b1b}
       <h1>Downloadable <b>assets</b></h1>
       <p class="sub">Every file the iPad lens screen uses, sorted by where it sits on the screen. Each button downloads the file. The zip holds all active files in the same folders.</p>
     </div>
-    <a class="btn big" href="progressive-lens-assets.zip" download>Download everything · 29.04 MB</a>
+    <a class="btn big" href="progressive-lens-assets.zip" download>Download everything · 28.86 MB</a>
   </div>
 
   <div class="map">
@@ -129,7 +131,7 @@ details.archive[open]>summary .chev{transform:rotate(180deg);background:#1b1b1b}
   <div class="meta"><span class="fname">3X-corridor-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 0.78 MB</span>
   <a class="btn" href="lottie/corridor-view/3X-corridor-view.json" download>Download</a></div></div></td><td data-label="Lens view Lottie"><div class="asset">
   <button class="lot" type="button" data-json="lottie/lens-view/3X-lens-view.json" aria-label="Play the 3X lens view Lottie"><img src="posters/3x-lens-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
-  <div class="meta"><span class="fname">3X-lens-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 1.37 MB</span>
+  <div class="meta"><span class="fname">3X-lens-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 1.31 MB</span>
   <a class="btn" href="lottie/lens-view/3X-lens-view.json" download>Download</a></div></div></td>
 </tr><tr>
 <th scope="row" data-label="Package"><span class="lvl">5X</span><span class="view">Extra Wide View</span><span class="name">Owndays Japan iShield BLU+</span></th>
@@ -142,7 +144,7 @@ details.archive[open]>summary .chev{transform:rotate(180deg);background:#1b1b1b}
   <div class="meta"><span class="fname">5X-corridor-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 0.78 MB</span>
   <a class="btn" href="lottie/corridor-view/5X-corridor-view.json" download>Download</a></div></div></td><td data-label="Lens view Lottie"><div class="asset">
   <button class="lot" type="button" data-json="lottie/lens-view/5X-lens-view.json" aria-label="Play the 5X lens view Lottie"><img src="posters/5x-lens-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
-  <div class="meta"><span class="fname">5X-lens-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 1.35 MB</span>
+  <div class="meta"><span class="fname">5X-lens-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 1.29 MB</span>
   <a class="btn" href="lottie/lens-view/5X-lens-view.json" download>Download</a></div></div></td>
 </tr><tr>
 <th scope="row" data-label="Package"><span class="lvl">7X</span><span class="view">Wider+ AI Adaptive View</span><span class="name">Owndays Japan BLU+ Thin</span></th>
@@ -155,7 +157,7 @@ details.archive[open]>summary .chev{transform:rotate(180deg);background:#1b1b1b}
   <div class="meta"><span class="fname">7X-corridor-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 0.77 MB</span>
   <a class="btn" href="lottie/corridor-view/7X-corridor-view.json" download>Download</a></div></div></td><td data-label="Lens view Lottie"><div class="asset">
   <button class="lot" type="button" data-json="lottie/lens-view/7X-lens-view.json" aria-label="Play the 7X lens view Lottie"><img src="posters/7x-lens-poster.jpg" alt="" loading="lazy"><span class="play">Play Lottie</span></button>
-  <div class="meta"><span class="fname">7X-lens-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 1.33 MB</span>
+  <div class="meta"><span class="fname">7X-lens-view.json</span><span class="spec">3:4 · 720 × 960 · 30 fps · 6 s loop · 1.27 MB</span>
   <a class="btn" href="lottie/lens-view/7X-lens-view.json" download>Download</a></div></div></td>
 </tr>
       </tbody>
@@ -164,9 +166,9 @@ details.archive[open]>summary .chev{transform:rotate(180deg);background:#1b1b1b}
     <details class="archive">
       <summary>
         <div class="arch-head">
-          <span class="lbl">Archive</span>
+          <span class="arch-badge">Archive · Old assets (do not use)</span>
           <span class="arch-title">Previous per-use-case renders (1X–10X)</span>
-          <span class="arch-sub">6 card images · 6 Lotties from the earlier per-scene set</span>
+          <span class="arch-sub">Archived — kept for internal reference only · 6 card images · 6 Lotties</span>
         </div>
         <span class="chev" aria-hidden="true">▾</span>
       </summary>
